@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AP Pre-Calculus BC Period 3</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden; /* prevent scrollbars */
+    }
+    #viewer {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+    }
+    #controls {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1000;
+      background: rgba(255,255,255,0.8);
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <input type="file" id="file" accept=".html,.htm">
+    <button id="run">Execute</button>
+    <button id="fullscreen">Fullscreen</button>
+  </div>
+
+  <iframe id="viewer"></iframe>
+
+  <script>
+    const viewer = document.getElementById("viewer");
+
+    document.getElementById("run").addEventListener("click", async () => {
+      const file = document.getElementById("file").files[0];
+      if (!file) return alert("Please choose a file first!");
+
+      const text = await file.text();
+      const blob = new Blob([text], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+
+      viewer.src = url;
+    });
+
+    document.getElementById("fullscreen").addEventListener("click", () => {
+      if (viewer.requestFullscreen) {
+        viewer.requestFullscreen();
+      } else if (viewer.webkitRequestFullscreen) { /* Safari */
+        viewer.webkitRequestFullscreen();
+      } else if (viewer.msRequestFullscreen) { /* IE11 */
+        viewer.msRequestFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>
